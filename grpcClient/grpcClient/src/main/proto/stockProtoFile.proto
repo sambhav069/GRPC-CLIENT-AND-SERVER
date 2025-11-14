@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+
+package stockTrading;
+option java_outer_classname = "stockTradingProtoService";
+option java_package = "com.example.grpcStock";
+option java_multiple_files = true;
+
+message stockReqMessage{
+  string nameOfStock = 1;
+}
+
+message stockResponseMessage{
+  string nameOfStock = 1;
+  int32 price = 2;
+}
+
+service stockPredictionService{
+
+  rpc getStockPrice(stockReqMessage) returns (stockResponseMessage);
+}
